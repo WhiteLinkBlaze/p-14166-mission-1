@@ -1,4 +1,4 @@
-package com.back;
+package com.back.domain.question;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

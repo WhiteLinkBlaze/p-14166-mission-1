@@ -1,5 +1,7 @@
-package com.back;
+package com.back.domain.answer;
 
+import com.back.domain.question.Question;
+import com.back.global.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
@@ -11,7 +13,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Answer extends BaseEntity{
+public class Answer extends BaseEntity {
     @ManyToOne
     private Question question;
     @Column(columnDefinition="TEXT")

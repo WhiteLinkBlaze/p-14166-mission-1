@@ -1,5 +1,9 @@
-package com.back;
+package com.back.global;
 
+import com.back.domain.answer.Answer;
+import com.back.domain.answer.AnswerService;
+import com.back.domain.question.Question;
+import com.back.domain.question.QuestionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationRunner;

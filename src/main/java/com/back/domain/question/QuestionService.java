@@ -1,4 +1,4 @@
-package com.back;
+package com.back.domain.question;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -36,10 +36,10 @@ public class QuestionService {
         return this.questionRepository.findBySubject(subject);
     }
 
-    Question findBySubjectAndContent(String subject, String content) {
+    public Question findBySubjectAndContent(String subject, String content) {
         return this.questionRepository.findBySubjectAndContent(subject,content);
     }
-    List<Question> findBySubjectLike(String subject) {
+    public List<Question> findBySubjectLike(String subject) {
         return this.questionRepository.findBySubjectLike(subject);
     }
 }

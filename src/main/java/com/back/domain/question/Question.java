@@ -1,5 +1,7 @@
-package com.back;
+package com.back.domain.question;
 
+import com.back.domain.answer.Answer;
+import com.back.global.BaseEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -14,7 +16,7 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Question extends BaseEntity{
+public class Question extends BaseEntity {
     @Column(length=200)
     private String subject;
     @Column(columnDefinition = "TEXT")

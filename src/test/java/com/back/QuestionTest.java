@@ -1,5 +1,7 @@
 package com.back;
 
+import com.back.domain.question.Question;
+import com.back.domain.question.QuestionService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
