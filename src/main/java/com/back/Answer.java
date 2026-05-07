@@ -16,4 +16,10 @@ public class Answer extends BaseEntity{
     private Question question;
     @Column(columnDefinition="TEXT")
     private String content;
+
+    public Answer(Question question, String content) {
+        this.question=question;
+        this.content=content;
+    }
+
 }
