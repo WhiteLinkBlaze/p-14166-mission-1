@@ -32,8 +32,8 @@ public class BaseInitData {
             Question q1 = questionService.write("sbb가 무엇인가요?", "sbb에 대해서 알고 싶습니다.");
             Question q2 = questionService.write("스프링부트 모델 질문입니다.", "id는 자동으로 생성되나요?");  // 두번째 질문 저장
 
-            Answer ans1 = answerService.write(q1, "answer01");
-            Answer ans2 = answerService.write(q1, "answer02");
+            Answer ans1 = answerService.write(q1, "sbb입니다.");
+            Answer ans2 = answerService.write(q1, "스위스 연방 철도(Swiss Federal Railways)의 약자입니다.");
             Answer ans3 = answerService.write(q2, "네 자동으로 생성됩니다.");
         }
     }
