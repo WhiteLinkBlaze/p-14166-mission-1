@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @Transactional
@@ -23,7 +23,7 @@ class BackApplicationTests {
     @DisplayName("findAll")
     void findAllTest(){
         List<Question> all = questionService.findAll();
-        assertEquals(false,all.isEmpty());
+        assertFalse(all.isEmpty());
 
         Question q = all.getFirst();
         assertEquals("sbb가 무엇인가요?", q.getSubject());
@@ -32,7 +32,7 @@ class BackApplicationTests {
     @DisplayName("findById")
     void findByIdTest(){
         Optional<Question> opQ = questionService.findById(1);
-        assertEquals(false, opQ.isEmpty());
+        assertFalse(opQ.isEmpty());
         assertEquals("sbb가 무엇인가요?",opQ.get().getSubject());
     }
     @Test
@@ -42,5 +42,11 @@ class BackApplicationTests {
                 "sbb가 무엇인가요?", "sbb에 대해서 알고 싶습니다.");
         assertEquals(1, q.getId());
     }
-
+    @Test
+    @DisplayName("Test like query")
+    void testLikeQuery(){
+        List<Question> list = questionService.findBySubjectLike("sbb%");
+        assertFalse(list.isEmpty());
+        assertEquals("sbb가 무엇인가요?", list.getFirst().getSubject());
+    }
 }

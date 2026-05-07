@@ -30,4 +30,7 @@ public class QuestionService {
     Question findBySubjectAndContent(String subject, String content) {
         return this.questionRepository.findBySubjectAndContent(subject,content);
     }
+    List<Question> findBySubjectLike(String subject) {
+        return this.questionRepository.findBySubjectLike(subject);
+    }
 }
