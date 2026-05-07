@@ -49,4 +49,22 @@ class BackApplicationTests {
         assertFalse(list.isEmpty());
         assertEquals("sbb가 무엇인가요?", list.getFirst().getSubject());
     }
+
+    @Test
+    @DisplayName("Test Modify")
+    void testModify(){
+        Optional<Question> oq = this.questionService.findById(1);
+        assertTrue(oq.isPresent());
+        Question q = oq.get();
+
+        q.setSubject("수정된 제목");
+        q = this.questionService.modify(q, "수정된 제목", q.getContent());
+
+        oq = this.questionService.findById(q.getId());
+        assertTrue(oq.isPresent());
+        Question dbQ = oq.get();
+
+        assertEquals(q.getId(), dbQ.getId());
+        assertEquals(q.getSubject(), dbQ.getSubject());
+    }
 }

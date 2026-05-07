@@ -16,6 +16,12 @@ public class QuestionService {
         this.questionRepository.save(q1);
         return q1;
     }
+    public Question modify(Question q, String subject, String content) {
+        q.setSubject(subject);
+        q.setContent(content);
+        this.questionRepository.save(q);
+        return q;
+    }
 
     public List<Question> findAll() {
         return this.questionRepository.findAll();
