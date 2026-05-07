@@ -1,5 +1,6 @@
 package com.back.domain.question;
 
+import com.back.domain.answer.AnswerForm;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.aspectj.weaver.patterns.TypePatternQuestions;
@@ -24,25 +25,18 @@ public class QuestionController {
     }
 
     @GetMapping("/detail/{id}")
-    public String detail(Model model, @PathVariable("id") Integer id)
+    public String detail(Model model, @PathVariable("id") Integer id, AnswerForm answerForm)
     {
         Question question = questionService.getQuestion(id);
         model.addAttribute("question", question);
         return "question_detail";
     }
 
-    @GetMapping("/detail/AI/{id}")
-    public String detailByAI(Model model, @PathVariable("id") Integer id)
-    {
-        Question question = questionService.getQuestion(id);
-        model.addAttribute("question", question);
-        return "question_detail_byAI";
-    }
-
     @GetMapping("/create")
     public String questionCreate(QuestionForm questionForm, String subject, String content) {
         return "question_form";
     }
+
     @PostMapping("/create")
     public String questionCreate(@Valid QuestionForm questionForm, BindingResult bindingResult){
         if(bindingResult.hasErrors()) return "question_form";
