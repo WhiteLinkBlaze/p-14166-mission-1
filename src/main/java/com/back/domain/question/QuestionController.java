@@ -30,4 +30,12 @@ public class QuestionController {
         return "question_detail";
     }
 
+    @GetMapping("/detail/AI/{id}")
+    public String detailByAI(Model model, @PathVariable("id") Integer id)
+    {
+        Question question = questionService.getQuestion(id);
+        model.addAttribute("question", question);
+        return "question_detail_byAI";
+    }
+
 }
