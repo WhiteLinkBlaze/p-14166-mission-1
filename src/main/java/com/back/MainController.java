@@ -11,4 +11,9 @@ public class MainController {
     public String index() {
         return "index";
     }
+
+    @GetMapping("/")
+    public String mainPage() {
+        return "redirect:/question/list";
+    }
 }
