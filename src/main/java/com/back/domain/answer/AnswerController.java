@@ -1,11 +1,13 @@
 package com.back.domain.answer;
 
-import ch.qos.logback.core.model.Model;
 import com.back.domain.question.Question;
 import com.back.domain.question.QuestionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RequestMapping("/answer")
 @Controller
