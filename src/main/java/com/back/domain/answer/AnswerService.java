@@ -1,6 +1,5 @@
 package com.back.domain.answer;
 
-import com.back.domain.answer.AnswerRepository;
 import com.back.domain.question.Question;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

@@ -15,8 +15,7 @@ public class AnswerController {
     private final QuestionService questionService;
 
     @PostMapping("/create/{question_id}")
-    public String create(Model model,
-                         @PathVariable("question_id")Integer id,
+    public String create(@PathVariable("question_id")Integer id,
                          @RequestParam(value="content") String content) {
         Question question = questionService.getQuestion(id);
         answerService.write(question,content);
