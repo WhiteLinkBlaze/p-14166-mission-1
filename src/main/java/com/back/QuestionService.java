@@ -1,0 +1,33 @@
+package com.back;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+@RequiredArgsConstructor
+public class QuestionService {
+    private final QuestionRepository questionRepository;
+
+    public Question write(String subject, String content) {
+        Question q1 = new Question(subject, content);
+        this.questionRepository.save(q1);
+        return q1;
+    }
+
+    public List<Question> findAll() {
+        return this.questionRepository.findAll();
+    }
+    public Optional<Question> findById(int id){
+        return this.questionRepository.findById(id);
+    }
+    public Question findBySubject(String subject) {
+        return this.questionRepository.findBySubject(subject);
+    }
+
+    Question findBySubjectAndContent(String subject, String content) {
+        return this.questionRepository.findBySubjectAndContent(subject,content);
+    }
+}

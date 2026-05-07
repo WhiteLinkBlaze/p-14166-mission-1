@@ -21,4 +21,9 @@ public class Question extends BaseEntity{
     private String content;
     @OneToMany(mappedBy = "question", cascade = CascadeType.REMOVE)
     private List<Answer> answerList;
+
+    public Question(String subject, String content) {
+        this.subject = subject;
+        this.content = content;
+    }
 }
