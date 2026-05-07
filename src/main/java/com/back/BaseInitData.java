@@ -29,6 +29,6 @@ public class BaseInitData {
 
         Answer ans1 = answerService.write(q1, "answer01");
         Answer ans2 = answerService.write(q1, "answer02");
-        Answer ans3 = answerService.write(q2, "answer03");
+        Answer ans3 = answerService.write(q2, "네 자동으로 생성됩니다.");
     }
 }
