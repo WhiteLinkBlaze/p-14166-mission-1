@@ -51,7 +51,7 @@ class BackApplicationTests {
     }
 
     @Test
-    @DisplayName("Test Modify")
+    @DisplayName("Test Modify Question")
     void testModify(){
         Optional<Question> oq = this.questionService.findById(1);
         assertTrue(oq.isPresent());
@@ -66,5 +66,22 @@ class BackApplicationTests {
 
         assertEquals(q.getId(), dbQ.getId());
         assertEquals(q.getSubject(), dbQ.getSubject());
+    }
+
+
+    @Test
+    @DisplayName("Test Delete Question")
+    void testDelQuestion(){
+        Question q = this.questionService.write("delete subject", "delete content");
+        int id = q.getId();
+
+        Optional<Question> opFindQ = this.questionService.findById(id);
+        assertTrue(opFindQ.isPresent());
+
+        q = opFindQ.get();
+        this.questionService.delete(q);
+
+        opFindQ = this.questionService.findById(id);
+        assertFalse(opFindQ.isPresent());
     }
 }

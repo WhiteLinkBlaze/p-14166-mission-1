@@ -22,6 +22,9 @@ public class QuestionService {
         this.questionRepository.save(q);
         return q;
     }
+    public void delete(Question q) {
+        this.questionRepository.delete(q);
+    }
 
     public List<Question> findAll() {
         return this.questionRepository.findAll();
