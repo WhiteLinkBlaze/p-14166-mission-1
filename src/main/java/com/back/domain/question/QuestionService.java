@@ -1,5 +1,6 @@
 package com.back.domain.question;
 
+import com.back.global.DataNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -25,7 +26,11 @@ public class QuestionService {
     public void delete(Question q) {
         this.questionRepository.delete(q);
     }
-
+    public Question getQuestion(int id){
+        Optional<Question> opQ = this.findById(id);
+        if(opQ.isEmpty())throw new DataNotFoundException("question not found");
+        return opQ.get();
+    }
     public List<Question> findAll() {
         return this.questionRepository.findAll();
     }
